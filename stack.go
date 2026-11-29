@@ -1,5 +1,7 @@
 package stack
 
+import "reflect"
+
 // Stack is a generic stack with type parameter T.
 type Stack[T any] struct {
 	elements []T
@@ -41,4 +43,23 @@ func (s *Stack[T]) Peek() T {
 // IsEmpty checks if the stack is empty.
 func (s *Stack[T]) IsEmpty() bool {
 	return len(s.elements) == 0
+}
+
+// Contains checks if the stack already contains a value.
+// Returns false if stack type is not a comparable.
+func (s *Stack[T]) Contains(element T) bool {
+	if !reflect.TypeOf(element).Comparable() {
+		return false
+	}
+
+	u := reflect.ValueOf(element)
+
+	for _, item := range s.elements {
+		v := reflect.ValueOf(item)
+		if v.Equal(u) {
+			return true
+		}
+	}
+
+	return false
 }
